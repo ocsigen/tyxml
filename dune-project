@@ -72,5 +72,4 @@ It works with textual trees, virtual DOM trees, or any TyXML module.
   (ocaml (>= 4.08))
   (re (>= 1.5.0))
   (uutf (>= 1.0.0))
-  seq
   (alcotest :with-test)))

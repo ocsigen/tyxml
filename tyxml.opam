@@ -14,7 +14,6 @@ depends: [
   "ocaml" {>= "4.08"}
   "re" {>= "1.5.0"}
   "uutf" {>= "1.0.0"}
-  "seq"
   "alcotest" {with-test}
   "odoc" {with-doc}
 ]
