@@ -344,9 +344,8 @@ module type T = sig
   val mmultiscripts :
     ?a:[< global_attr] attrib list ->
     [< math_content] elt wrap ->
-    ([< math_content] elt * [< math_content] elt) list_wrap ->
-    ([`Mprescripts] elt *
-     ([< math_content] elt * [< math_content] elt) list_wrap) option ->
+    [< math_content] elt list_wrap ->
+    ([`Mprescripts] elt wrap * [< math_content] elt list_wrap) option ->
     [> `Mmultiscripts] elt
 
   val mtable : ([< global_attr], [`Mtr], [> `Mtable]) star

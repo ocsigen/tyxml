@@ -280,7 +280,11 @@ struct
 
   let semantics ?a h t = star ?a "semantics" (W.cons h t)
 
-  let mmultiscripts ?a _ = ignore a; failwith "TODO"
+  let mmultiscripts ?a x post pre_o =
+    star ?a "mmultiscripts" @@
+    match pre_o with
+    | None -> W.cons x post
+    | Some (mprescripts, pre) -> W.(append (cons x post) (cons mprescripts pre))
 
   let math ?(a = []) children =
     let attribs =
