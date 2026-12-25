@@ -593,6 +593,7 @@ type core_phrasing =
     | `Var
     | `U
     | `Svg
+    | `Math
     | `Time
     | `Template
     | `Sup
