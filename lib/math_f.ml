@@ -427,10 +427,7 @@ struct
       else
         invalid_arg "Hex6"
     | `Hex8 i ->
-      if i land (lnot 0xffffffff) = 0 then
-        Printf.sprintf "#%02x%02x%02x%02x" (i lsr 24) (m (i lsr 16)) (m (i lsr 8)) (m i)
-      else
-        invalid_arg "Hex8"
+      Printf.sprintf "#%02x%02x%02x%02x" (i lsr 24) (m (i lsr 16)) (m (i lsr 8)) (m i)
     | `Hex3 i ->
       if i land (lnot 0xfff) = 0 then
         Printf.sprintf "#%1x%1x%1x" (i lsr 8) (n (i lsr 4)) (n i)
