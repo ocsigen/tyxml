@@ -25,6 +25,7 @@ module type H = sig
   type +'a elt
   module Xml : Xml_sigs.T
   val tot : Xml.elt -> 'a elt
+  val toelt : 'a elt -> Xml.elt
   val toeltl : ('a elt) Xml.list_wrap -> Xml.elt Xml.list_wrap
 end
 
@@ -45,9 +46,6 @@ module type T = sig
       See {!Xml} for details.
   *)
   type +'a elt
-
-  (** A complete MathML expression. *)
-  type doc = [ `Math ] elt
 
   (** MathML attributes
 
@@ -72,6 +70,12 @@ module type T = sig
       Dom representation exposed by js_of_ocaml.
   *)
   module Xml : Xml_sigs.T
+
+  (** Associated HTML module *)
+  module Html : H with module Xml := Xml
+
+  (** A complete MathML expression. *)
+  type doc = [ `Math ] Html.elt
 
   (** [wrap] is a container for elements and values.
 
@@ -105,9 +109,6 @@ module type T = sig
   (** A star element is an element that has any number of children, including zero. *)
   type ('a, 'b, 'c) star =
     ?a: (('a attrib) list) -> ('b elt) list_wrap -> 'c elt
-
-  (** Associated HTML module *)
-  module Html : H with module Xml := Xml
 
   (** Various information about MathML, such as the doctype, ... *)
   module Info : Xml_sigs.Info
@@ -269,7 +270,10 @@ module type T = sig
 
   val txt : string wrap -> [> | txt] elt
 
-  val math : ([< | math_attr], [< | math_content], [> | math]) star
+  val math :
+    ?a:[< math_attr] attrib list ->
+    [< | math_content] elt list_wrap ->
+    [> math] Html.elt
     [@@reflect.filter_whitespace]
 
   val semantics :
@@ -373,7 +377,6 @@ module type T = sig
   val toeltl : ('a elt) list_wrap -> Xml.elt list_wrap
 
   val doc_toelt : doc -> Xml.elt
-  val tohtml : doc -> [> `Math] Html.elt
 
   val to_xmlattribs : ('a attrib) list -> Xml.attrib list
   val to_attrib : Xml.attrib -> 'a attrib

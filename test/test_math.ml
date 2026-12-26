@@ -33,7 +33,7 @@ let math_document = "mathml document", tyxml_tests Math.[
   {|<mtext><b>bold</b></mtext>|} ;
 
   "normal distribution",
-  math [
+  mtext [math [
     mfrac
       (mn (txt "1"))
       (mrow [
@@ -53,8 +53,8 @@ let math_document = "mathml document", tyxml_tests Math.[
             mo (txt ")")])
           (mn (txt "2")));
       ]);
-  ],
-  {|<math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><mrow><mi>σ</mi><msqrt><mn>2</mn><mi>π</mi></msqrt></mrow></mfrac><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo>(</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac><mo>)</mo></mrow><mn>2</mn></msup></mrow></msup></math>|} ;
+  ]],
+  {|<mtext><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><mrow><mi>σ</mi><msqrt><mn>2</mn><mi>π</mi></msqrt></mrow></mfrac><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo>(</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac><mo>)</mo></mrow><mn>2</mn></msup></mrow></msup></math></mtext>|} ;
 
 ]
 
@@ -64,7 +64,7 @@ let math_printing = "mathml printing", [
   "no doctype", `Quick, (fun () ->
     Alcotest.(check string) "no doctype"
       {|<math xmlns="http://www.w3.org/1998/Math/MathML"></math>|}
-      (Format.asprintf "%a" (Math.pp ())
+      (Format.asprintf "%a" (Html.pp_elt ())
          Math.(math []))) ;
 ]
 

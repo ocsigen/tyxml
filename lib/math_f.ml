@@ -291,11 +291,10 @@ struct
       string_attrib "xmlns" (W.return Info.namespace)
       :: to_xmlattribs a
     in
-    star ~a:(attribs) "math" children
+    Html.tot (star ~a:(attribs) "math" children)
 
-  type doc = [ `Math ] elt
-  let doc_toelt x = x
-  let tohtml x = doc_toelt x |> Html.tot
+  type doc = [ `Math ] Html.elt
+  let doc_toelt x = Html.toelt x
 
   module I = Xml_stream.Import(Xml)
   let of_seq s = totl @@ I.of_seq s
