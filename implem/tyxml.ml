@@ -16,6 +16,11 @@ module Html = Tyxml_html
     @see <http://www.w3.org/TR/SVG> W3C Recommendation *)
 module Svg = Tyxml_svg
 
+(** Typesafe constructors and printers for MathML documents.
+
+    @see <https://www.w3.org/TR/mathml-core> W3C Recommendation *)
+module Math = Tyxml_math
+
 
 (** Basic functions for construction and manipulation of XML tree. *)
 module Xml = Tyxml_xml
